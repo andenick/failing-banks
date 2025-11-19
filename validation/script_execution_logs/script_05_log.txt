@@ -1,0 +1,21 @@
+=========================================================================== 
+ Failing Banks R Replication v9.0 - Setup Complete
+ R translation of Stata QJE Replication Kit
+ =========================================================================== 
+ Project Root: <local-path>
+ Sources:      <local-path>
+ Data Clean:   <local-path>
+ Output:       <local-path>
+ Temp Files:   <local-path>
+ =========================================================================== 
+Setup complete. Ready to execute analysis scripts.
+There were 19 warnings (use warnings() to see them)
+Loading FDIC failure data...
+Loading modern call reports data...
+Creating unique bank IDs...
+Creating time-to-failure and financial variables...
+Saving processed modern dataset...
+05_create_modern_dataset.R completed successfully
+  - Observations: 2528198 (Stata had 2,528,198)
+  - Banks (unique bank_id): 25019
+  - Saved to: <local-path>

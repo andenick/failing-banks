@@ -1,0 +1,30 @@
+=========================================================================== 
+ Failing Banks R Replication v9.0 - Setup Complete
+ R translation of Stata QJE Replication Kit
+ =========================================================================== 
+ Project Root: <local-path>
+ Sources:      <local-path>
+ Data Clean:   <local-path>
+ Output:       <local-path>
+ Temp Files:   <local-path>
+ =========================================================================== 
+Setup complete. Ready to execute analysis scripts.
+There were 19 warnings (use warnings() to see them)
+=========================================================================== 
+ Failing Banks R Replication v9.0 - Setup Complete
+ R translation of Stata QJE Replication Kit
+ =========================================================================== 
+ Project Root: <local-path>
+ Sources:      <local-path>
+ Data Clean:   <local-path>
+ Output:       <local-path>
+ Temp Files:   <local-path>
+ =========================================================================== 
+Setup complete. Ready to execute analysis scripts.
+Error in eval(ei, envir) : Required data files missing:
+<local-path>
+<local-path>
+Calls: source -> withVisible -> eval -> eval
+In addition: Warning message:
+package 'patchwork' was built under R version 4.4.3 
+Execution halted

@@ -1,0 +1,20 @@
+=========================================================================== 
+ Failing Banks R Replication v9.0 - Setup Complete
+ R translation of Stata QJE Replication Kit
+ =========================================================================== 
+ Project Root: <local-path>
+ Sources:      <local-path>
+ Data Clean:   <local-path>
+ Output:       <local-path>
+ Temp Files:   <local-path>
+ =========================================================================== 
+Setup complete. Ready to execute analysis scripts.
+There were 19 warnings (use warnings() to see them)
+Loading GFD bond yields data...
+Processing dates and converting to annual frequency...
+Creating spread variables...
+Saving processed yields data...
+03_import_GFD_Yields.R completed successfully
+  - Years covered: 1786 to 2024
+  - Observations: 239
+  - Saved to: <local-path>

@@ -1,0 +1,26 @@
+=========================================================================== 
+ Failing Banks R Replication v9.0 - Setup Complete
+ R translation of Stata QJE Replication Kit
+ =========================================================================== 
+ Project Root: <local-path>
+ Sources:      <local-path>
+ Data Clean:   <local-path>
+ Output:       <local-path>
+ Temp Files:   <local-path>
+ =========================================================================== 
+Setup complete. Ready to execute analysis scripts.
+There were 19 warnings (use warnings() to see them)
+Loading GFD CPI data...
+Processing dates and creating annual CPI series...
+Saving processed CPI data...
+  - CPI data has 236 rows
+  - Year range: 1789 to 2024
+02_import_GFD_CPI.R completed successfully
+  - Years covered: 1789 to 2024
+  - Observations: 236
+  - Saved to: <local-path>
+Warning message:
+One or more parsing issues, call `problems()` on your data frame for details,
+e.g.:
+  dat <- vroom(...)
+  problems(dat) 

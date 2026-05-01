@@ -39,3 +39,7 @@ Thumbs.db
 *.nav
 *.snm
 *.vrb
+
+# Generated output artifacts (regenerable from R scripts)
+output/
+Outputs/

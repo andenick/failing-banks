@@ -101,7 +101,7 @@ receiverships_all <- read_dta(file.path(sources_dir, "occ-receiverships", "recei
 ## 🚀 Deployment
 
 ### GitHub Repository
-- **Repository**: https://github.com/andenick/MyRFailingBanks.git
+- **Repository**: https://github.com/andenick/failing-banks.git
 - **Status**: ✅ **FIXED VERSION DEPLOYED**
 - **Version**: v11.1.1 (Bug Fix Release)
 - **Tag**: `v11.1.1-bug-fix`
@@ -123,7 +123,7 @@ receiverships_all <- read_dta(file.path(sources_dir, "occ-receiverships", "recei
 ## 📞 Support
 
 For questions about this bug fix:
-- **GitHub Issues**: https://github.com/andenick/MyRFailingBanks/issues
+- **GitHub Issues**: https://github.com/andenick/failing-banks/issues
 - **Documentation**: See package README.md for installation and usage
 
 ---

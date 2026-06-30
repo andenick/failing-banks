@@ -220,8 +220,9 @@ summary(data)
 
 ### Validation Testing
 ```r
-# Run individual validation checks
-source("validation/validation_tests.R")
+# Re-run the AUC validation step
+source("code/51_auc.R")
+# Compare against the figures in the validation reports
 ```
 
 ---
@@ -229,10 +230,10 @@ source("validation/validation_tests.R")
 ## 📞 Support Resources
 
 ### Documentation Package
-- **COMPREHENSIVE_VALIDATION_REPORT.md**: Complete validation evidence
-- **PERFECT_AUC_MATCHES_EVIDENCE.md**: Statistical accuracy proof
-- **SAMPLE_SIZE_VERIFICATION.md**: Data integrity confirmation
-- **METHODOLOGY_SUMMARY.md**: Research approach details
+- **COMPREHENSIVE_VALIDATION_REPORT.md** (repo root): Validation summary
+- **FINAL_TEST_RESULTS.md** (repo root): Execution test results
+- **validation/PERFECT_AUC_MATCHES_EVIDENCE.md**: AUC comparison detail
+- **validation/SAMPLE_SIZE_VERIFICATION.md**: Sample-size comparison detail
 
 ### Execution Logs
 ```

@@ -147,7 +147,7 @@ if (!all(files_exist)) {
   }
   cat("\n")
   cat("SOLUTION: Run Script 51 first to generate prediction files.\n")
-  cat("\nAccording to Druck principles:\n")
+  cat("\nFollowing our QA standards:\n")
   cat("  [X] We do NOT create placeholder outputs\n")
   cat("  [OK] We fix the underlying issue (run Script 51)\n")
   cat("===========================================================================\n")

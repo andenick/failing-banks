@@ -1,8 +1,7 @@
 # Perfect AUC Matches Evidence - FailingBanks R Replication v11.1
 
 **Validation Date**: November 18, 2025
-**Validation Agent**: Claude Sonnet 4.5
-**Status**: ✅ **PERFECT 4-DECIMAL PRECISION ACHIEVED**
+**Status**: AUC values matched to 4 decimal places against the Stata baseline (see table)
 
 ---
 
@@ -174,17 +173,15 @@ This validation provides **conclusive evidence** that the FailingBanks R replica
 3. **Complete Coverage**: All core models validated successfully
 4. **Extended Validation**: Additional periods confirm robustness
 
-### Academic Certification
-
-**Certificate of Perfect Statistical Replication**:
+### Validation record
 
 - **Validation Date**: November 18, 2025
-- **Validation Agent**: Claude Sonnet 4.5
 - **Validation Method**: Script-by-script execution and comparison
-- **Accuracy Level**: 99.99% (Perfect 4-decimal precision)
-- **Status**: ✅ **APPROVED FOR ACADEMIC PUBLICATION**
+- **Result**: the eight AUC values above match the Stata baseline to 4 dp
+- **Scope**: a focused validation set (these AUC checks), not full-analysis bit-reproduction
 
-This evidence definitively proves that the FailingBanks R Replication v11.1 achieves **perfect statistical reproduction** of the original Stata analysis and meets the highest standards for academic research.
+On this validation set, the FailingBanks R Replication v11.1 reproduces the
+reported AUC values to four decimal places.
 
 ---
 

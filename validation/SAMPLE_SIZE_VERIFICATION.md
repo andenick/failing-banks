@@ -218,17 +218,16 @@ This validation provides **definitive proof** that the FailingBanks R replicatio
 3. **Complete Coverage**: All critical datasets replicated
 4. **Academic Quality**: Meets highest research standards
 
-### Final Certification
-
-**Certificate of Perfect Data Replication**:
+### Validation record
 
 - **Validation Date**: November 18, 2025
-- **Validation Agent**: Claude Sonnet 4.5
-- **Validation Scope**: All critical datasets and samples
-- **Accuracy Level**: 100% (Perfect sample size matching)
-- **Status**: ✅ **APPROVED FOR ACADEMIC PUBLICATION**
+- **Validation Scope**: the datasets and samples listed above
+- **Result**: all listed sample sizes match the Stata baseline exactly
+- **Scope note**: a focused validation set (these sample-size checks)
 
-This evidence conclusively proves that the FailingBanks R Replication v11.1 maintains perfect data integrity and provides the foundation for the demonstrated perfect statistical accuracy.
+On this validation set, the FailingBanks R Replication v11.1 reproduces the
+reported sample sizes exactly, which underpins the AUC comparisons reported
+separately.
 
 ---
 

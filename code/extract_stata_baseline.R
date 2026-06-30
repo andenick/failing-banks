@@ -4,11 +4,10 @@
 # Purpose: Parse FailingBanksLog_all.txt to extract comprehensive baseline
 #          data for validation of R replication
 #
-# Input:  <local-path>
+# Input:  <project_root>/../Inputs/statalog/FailingBanksLog_all.txt
 # Output: tempfiles/stata_baseline_comprehensive.json
 #         tempfiles/stata_baseline_comprehensive.rds
 #
-# Author: Claude Code v11.0
 # Date:   November 18, 2025
 # ==============================================================================
 

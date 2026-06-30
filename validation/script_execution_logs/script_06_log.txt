@@ -2,11 +2,11 @@
  Failing Banks R Replication v9.0 - Setup Complete
  R translation of Stata QJE Replication Kit
  =========================================================================== 
- Project Root: <local-path>
- Sources:      <local-path>
- Data Clean:   <local-path>
- Output:       <local-path>
- Temp Files:   <local-path>
+ Project Root: <project_root>
+ Sources:      <project_root>/sources
+ Data Clean:   <project_root>/dataclean
+ Output:       <project_root>/output
+ Temp Files:   <project_root>/tempfiles
  =========================================================================== 
 Setup complete. Ready to execute analysis scripts.
 There were 19 warnings (use warnings() to see them)
@@ -14,11 +14,11 @@ There were 19 warnings (use warnings() to see them)
  Failing Banks R Replication v9.0 - Setup Complete
  R translation of Stata QJE Replication Kit
  =========================================================================== 
- Project Root: <local-path>
- Sources:      <local-path>
- Data Clean:   <local-path>
- Output:       <local-path>
- Temp Files:   <local-path>
+ Project Root: <project_root>
+ Sources:      <project_root>/sources
+ Data Clean:   <project_root>/dataclean
+ Output:       <project_root>/output
+ Temp Files:   <project_root>/tempfiles
  =========================================================================== 
 Setup complete. Ready to execute analysis scripts.
 Part 1: Loading processed historical call reports...
@@ -32,10 +32,10 @@ Saving historical outflows data to $data...
 Part 3: Merging historical run dummies back into main historical file...
 Part 4: Calculating and merging modern run dummies...
 06_create_outflows_receivership_data.R completed successfully
-  - Saved: <local-path>
-  - Saved: <local-path>
-  - Saved: <local-path>
-  - Overwrote: <local-path>
+  - Saved: <project_root>/dataclean/deposits_before_failure_historical.dta
+  - Saved: <project_root>/tempfiles/call-reports-historical-edited.dta
+  - Saved: <project_root>/dataclean/deposits_before_failure_modern.dta
+  - Overwrote: <project_root>/tempfiles/call-reports-modern.dta
 Warning message:
 There was 1 warning in `summarise()`.
 ℹ In argument: `run = max(run, na.rm = TRUE)`.

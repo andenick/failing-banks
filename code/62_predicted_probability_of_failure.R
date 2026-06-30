@@ -91,12 +91,13 @@ if (file.exists(file.path(tempfiles_dir, "receivership_dataset_tmp.rds"))) {
 
   cat(sprintf("  Recovery rates calculated: %d years\n", nrow(recovery_rates)))
 } else {
-  cat("  ⚠ WARNING: receivership_dataset_tmp.rds not found\n")
-  cat("  Creating placeholder recovery rates\n")
-  recovery_rates <- data.frame(
-    year = 1865:1934,
-    recovery_rate = 60  # Placeholder: 60% recovery
-  )
+  # Do NOT substitute fabricated constants for missing source data: that would
+  # produce non-source-traceable numbers. Stop and require the upstream input.
+  stop(paste0(
+    "Required input not found: ",
+    file.path(tempfiles_dir, "receivership_dataset_tmp.rds"),
+    ". Run the receivership data scripts (06/81) first to generate recovery rates."
+  ))
 }
 
 # Load T-Bill rates (JST dataset)
@@ -110,12 +111,12 @@ if (file.exists(jst_file)) {
 
   cat(sprintf("  T-Bill rates loaded: %d years\n", nrow(bill_rates)))
 } else {
-  cat("  ⚠ WARNING: JST dataset not found\n")
-  cat("  Creating placeholder bill rates\n")
-  bill_rates <- data.frame(
-    year = 1865:2023,
-    bill_rate = 0.03  # Placeholder: 3% rate
-  )
+  # Do NOT substitute a fabricated constant rate for the missing JST series:
+  # that would produce non-source-traceable numbers. Stop and require the input.
+  stop(paste0(
+    "Required input not found: ", jst_file,
+    ". Place the JST macrohistory dataset (JSTdatasetR6.dta) in sources/JST/."
+  ))
 }
 
 # Load temp_reg_data

@@ -2,11 +2,11 @@
  Failing Banks R Replication v9.0 - Setup Complete
  R translation of Stata QJE Replication Kit
  =========================================================================== 
- Project Root: <local-path>
- Sources:      <local-path>
- Data Clean:   <local-path>
- Output:       <local-path>
- Temp Files:   <local-path>
+ Project Root: <project_root>
+ Sources:      <project_root>/sources
+ Data Clean:   <project_root>/dataclean
+ Output:       <project_root>/output
+ Temp Files:   <project_root>/tempfiles
  =========================================================================== 
 Setup complete. Ready to execute analysis scripts.
 There were 19 warnings (use warnings() to see them)
@@ -23,5 +23,5 @@ Saving processed historical dataset...
 04_create_historical_dataset.R completed successfully
   - Observations: 337426 (Should match Stata's 337,426)
   - Years covered: 1863 to 1935
-  - Saved to: <local-path>
-  - Saved to: <local-path>
+  - Saved to: <project_root>/tempfiles/call-reports-historical.dta
+  - Saved to: <project_root>/tempfiles/call-reports-historical.rds

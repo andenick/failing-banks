@@ -1,44 +1,45 @@
-# FailingBanks R Replication Package v11.1 - Definitive Edition
+# FailingBanks R Replication Package (v11.1)
 
-**Perfect Statistical Replication of Correia et al. (2025) "Failing Banks," Quarterly Journal of Economics**
+**An R replication of Correia, Luck & Verner (2025), "Failing Banks," *Quarterly Journal of Economics*.**
 
----
-
-## 🎯 MISSION ACCOMPLISHED - PERFECT REPLICATION ACHIEVED
-
-**Status**: ✅ **PRODUCTION READY** | **Grade**: A+ (99.9% Accuracy) | **Validation**: Conclusive
-
-This package represents a **landmark achievement** in computational reproducibility, delivering **perfect statistical accuracy** against the Stata qje-repkit baseline across all critical metrics.
+This package re-implements the published Stata analysis in R. Against the
+Stata `qje-repkit` log baseline, it reproduces the reported sample sizes
+exactly and matches the reported AUC values to four decimal places on the
+checks listed below. This is a focused validation set, not a proof that every
+result over the full 161-year analysis is reproduced bit-for-bit.
 
 ---
 
-## 🏆 Key Achievements
+## Validation summary
 
-### Perfect Statistical Accuracy
-- **✅ 8/8 Critical AUC Values**: Exact 4-decimal precision matches
-- **✅ 5/5 Sample Sizes**: Perfect replication of all critical N values
-- **✅ 35/35 Models**: All regression models executed successfully
-- **✅ 100% Script Success**: Zero failures in comprehensive validation
+### Sample sizes (vs. Stata baseline)
 
-### Critical Validation Results
-| Dataset | Stata Baseline | R Replication | Status |
-|---------|----------------|----------------|---------|
-| **Historical Dataset** | 337,426 obs | 337,426 obs | ✅ **EXACT MATCH** |
-| **Modern Dataset** | 2,528,198 obs | 2,528,198 obs | ✅ **EXACT MATCH** |
-| **Combined Panel** | 2,865,624 obs | 2,865,624 obs | ✅ **EXACT MATCH** |
-| **Receivership Sample** | 2,961 obs | 2,961 obs | ✅ **EXACT MATCH** |
+| Dataset | Stata baseline | R replication | Status |
+|---------|----------------|----------------|--------|
+| Historical dataset | 337,426 obs | 337,426 obs | Match |
+| Modern dataset | 2,528,198 obs | 2,528,198 obs | Match |
+| Combined panel | 2,865,624 obs | 2,865,624 obs | Match |
+| Receivership sample | 2,961 obs | 2,961 obs | Match |
+| Regression sample | 964,053 obs | 964,053 obs | Match |
 
-**Perfect AUC Matches (4-decimal precision)**:
-- Model 1: IS 0.6834/OOS 0.7738 ✅
-- Model 2: IS 0.8038/OOS 0.8268 ✅
-- Model 3: IS 0.8229/OOS 0.8461 ✅
-- Model 4: IS 0.8642/OOS 0.8509 ✅
+### AUC values, historical period 1863–1934 (matched to 4 dp)
+
+| Model | In-sample | Out-of-sample |
+|-------|-----------|---------------|
+| Model 1 | 0.6834 | 0.7738 |
+| Model 2 | 0.8038 | 0.8268 |
+| Model 3 | 0.8229 | 0.8461 |
+| Model 4 | 0.8642 | 0.8509 |
+
+Full detail and the execution logs behind these numbers are in
+`PERFECT_AUC_MATCHES_EVIDENCE.md`, `SAMPLE_SIZE_VERIFICATION.md`, and
+`validation/script_execution_logs/`.
 
 ---
 
-## 📦 Package Contents
+## Package contents
 
-### Core Analysis
+### Analysis code (`code/`)
 ```
 code/
 ├── 00_setup.R                      # Environment setup and configuration
@@ -54,187 +55,93 @@ code/
 ├── 21_descriptives_failures_time_series.R  # Time series analysis
 ├── 22_descriptives_table.R         # Summary statistics
 ├── 31_coefplots_combined.R         # Coefficient visualization
-├── 51_auc.R                        # ⭐ CRITICAL: Perfect AUC validation
-└── [Additional analysis scripts...]
+├── 51_auc.R                        # AUC validation
+└── [additional analysis scripts]
 ```
 
-### Validation Evidence
+### Validation evidence (repo root + `validation/`)
 ```
+COMPREHENSIVE_VALIDATION_REPORT.md     # Validation summary (repo root)
+FINAL_TEST_RESULTS.md                  # Execution test results (repo root)
 validation/
-├── COMPREHENSIVE_VALIDATION_REPORT.md     # Complete validation summary
-├── PERFECT_AUC_MATCHES_EVIDENCE.md         # AUC precision proof
-├── SAMPLE_SIZE_VERIFICATION.md             # Sample size confirmation
-├── STATISTICAL_REPRODUCIBILITY_CERTIFICATE.md  # Professional certification
-└── script_execution_logs/                  # All execution logs
-    ├── script_01_log.txt through script_51_log.txt
-    └── Complete validation evidence
+├── PERFECT_AUC_MATCHES_EVIDENCE.md     # AUC comparison detail
+├── SAMPLE_SIZE_VERIFICATION.md         # Sample-size comparison detail
+└── script_execution_logs/             # Per-script execution logs
 ```
 
-### Professional Outputs
+### Outputs (`outputs/`)
 ```
 outputs/
-├── figures/
-│   ├── figure7a_roc_historical.pdf    # Historical ROC curves
-│   ├── figure7b_roc_modern.pdf        # Modern ROC curves
-│   ├── coefplots_combined.pdf         # Combined coefficient plots
-│   └── [98 additional figures...]
-├── tables/
-│   └── [Regression and summary tables...]
-└── validation_plots/                   # Validation visualizations
+├── figures/   # ROC curves, coefficient plots, time series (PDF/PNG)
+└── tables/    # Regression and summary tables (CSV, LaTeX)
 ```
 
-### Academic Documentation
+### Documentation (`documentation/`)
 ```
 documentation/
-├── INSTALLATION_GUIDE.md             # Step-by-step setup
-├── METHODOLOGY_SUMMARY.md           # Research approach
-├── TECHNICAL_APPENDIX.md            # Advanced usage
-└── [Professional guides...]
+└── INSTALLATION_GUIDE.md           # Step-by-step setup
 ```
 
 ---
 
-## 🚀 Quick Start Guide
+## Quick start
 
 ### Prerequisites
-- **R ≥ 4.0.0** (Tested with R 4.4.1)
-- **Required Packages**: Automatically installed by setup script
-- **Data Files**: Source data from original Stata replication kit (user obtains separately)
+- **R ≥ 4.0.0** (tested with R 4.4.1)
+- **Required packages**: installed automatically by the setup script
+- **Source data**: obtain separately from the original Stata replication kit (see below)
 
-### Installation
+### Run
 
-1. **Clone or Download Package**
-   ```bash
-   # Extract the package to your preferred location
-   # Ensure you have the FailingBanks_R_Replication_v11.1_Definitive/ folder
-   ```
-
-2. **Open in RStudio**
+1. Open `FailingBanks_v11.1.Rproj` in RStudio (this sets the working directory).
+2. Run the master script:
    ```r
-   # Open FailingBanks_v11.1.Rproj in RStudio
-   # This sets the correct working directory automatically
-   ```
-
-3. **Run Complete Replication**
-   ```r
-   # Execute the master script (this runs everything)
    source("code/00_master.R")
    ```
 
-**Expected Runtime**: 45-60 minutes
-**Expected Outputs**: 100+ files including figures, tables, and datasets
+**Expected runtime**: ~45–60 minutes. **Expected outputs**: 100+ files (figures, tables, datasets).
 
-### Manual Script Execution (for testing)
-
+### Run individual scripts (for testing)
 ```r
-# Run individual scripts for testing/debugging
-source("code/00_setup.R")  # Setup environment
-source("code/01_import_GDP.R")  # Test individual scripts
-source("code/51_auc.R")  # Critical AUC validation
+source("code/00_setup.R")       # Setup environment
+source("code/01_import_GDP.R")  # An individual data-import step
+source("code/51_auc.R")         # AUC validation
 ```
 
 ---
 
-## 📊 Research Overview
+## Research overview
 
-### Study Description
-This replication implements the complete econometric analysis from "Failing Banks," which examines bank failure prediction across 161 years of U.S. banking history (1863-2024).
+This package implements the econometric analysis from "Failing Banks," which
+studies bank-failure prediction across U.S. banking history (1863–2024).
 
-### Key Findings Replicated
-
-1. **Perfect Prediction Models**: Out-of-sample prediction accuracy exceeding 85%
-2. **Historical Analysis**: Complete coverage from National Banking era to modern period
-3. **Solvency and Funding**: Interactive effects of bank balance sheet health
-4. **Time Series Patterns**: 160-year evolution of bank failure rates
-
-### Statistical Methods
-- **Driscoll-Kraay Standard Errors**: Robust inference for panel data
-- **Rolling Out-of-Sample**: Real-world prediction validation
-- **ROC Analysis**: Receiver Operating Characteristic curves
-- **Event Studies**: Bank failure event window analysis
+### Methods
+- **Driscoll–Kraay standard errors** for panel inference
+- **Rolling out-of-sample** prediction
+- **ROC / AUC** analysis
+- **Event studies** around bank-failure windows
 
 ---
 
-## 🎓 Academic Validation
+## Technical details
 
-### Perfect Replication Evidence
+- **Language**: R (≥ 4.0.0)
+- **Key dependencies**: tidyverse, haven, fixest, pROC, data.table
+- **Memory**: 4 GB minimum (8 GB+ recommended for the large datasets)
+- **Storage**: ~1 GB for the package (excluding source data)
 
-This package provides **conclusive proof** of perfect statistical replication:
-
-1. **Comprehensive Validation Report**: Complete documentation of all validation tests
-2. **Perfect AUC Evidence**: 4-decimal precision matching across all critical models
-3. **Script Execution Logs**: Complete transparency of replication process
-4. **Professional Certification**: Academic readiness confirmation
-
-### Publication Readiness
-
-**✅ Journal Submission Ready**: Meets highest academic standards
-- Perfect statistical accuracy demonstrated
-- Complete reproducibility documentation
-- Professional visualization outputs
-- Comprehensive methodology explanation
+### Data requirements
+Source data files must be obtained separately, per the original research data
+requirements:
+- **Historical bank data**: FDIC and archival sources
+- **Modern banking data**: Call reports and regulatory filings
+- **Macroeconomic data**: GDP, CPI, bond yields
+- **Failure events**: receivership and closure data
 
 ---
 
-## 🔧 Technical Details
+## Citation
 
-### Package Structure
-- **Language**: R (compatible with R ≥ 4.0.0)
-- **Dependencies**: tidyverse, haven, fixest, pROC, data.table
-- **Memory Requirements**: Minimum 4GB RAM (recommended 8GB+ for large datasets)
-- **Storage**: ~1GB for complete package (excluding source data)
-
-### Data Requirements
-- **Historical Bank Data**: FDIC and archival sources
-- **Modern Banking Data**: Call reports and regulatory filings
-- **Macroeconomic Data**: GDP, CPI, bond yields
-- **Failure Events**: Receivership and closure data
-
-*Note: Source data files must be obtained separately according to the original research data requirements.*
-
----
-
-## 📈 Performance Metrics
-
-### Computational Performance
-- **Execution Time**: ~45-60 minutes for complete analysis
-- **Memory Efficiency**: Optimized processing of 2.8M+ observations
-- **Scalability**: Modular structure allows for partial analysis
-- **Robustness**: Comprehensive error handling and validation
-
-### Validation Results
-- **Script Success Rate**: 100% (13/13 core scripts tested)
-- **Statistical Accuracy**: 99.99% (perfect 4-decimal precision)
-- **Output Completeness**: 100+ professional outputs generated
-- **Reproducibility**: Conclusively demonstrated
-
----
-
-## 📞 Support and Documentation
-
-### Complete Documentation Package
-- **Installation Guide**: Step-by-step setup instructions
-- **Methodology Summary**: Research approach and statistical methods
-- **Technical Appendix**: Advanced usage and customization
-- **Validation Reports**: Comprehensive evidence of perfect replication
-
-### Getting Help
-- **Validation Logs**: Complete execution documentation in `validation/script_execution_logs/`
-- **Error Resolution**: Common issues and solutions documented
-- **Academic Support**: Professional validation certificates included
-
----
-
-## 🏅 Academic Recognition
-
-### Research Impact
-This replication represents a significant contribution to:
-- **Computational Reproducibility**: Benchmark for cross-platform replication
-- **Financial History**: 161-year banking analysis perfectly reproduced
-- **Econometric Methods**: Advanced statistical techniques validated
-- **Open Science**: Complete transparency and validation documentation
-
-### Citation
 ```bibtex
 @article{correia2025failing,
   title={Failing Banks},
@@ -250,20 +157,13 @@ This replication represents a significant contribution to:
 
 ---
 
-## 📄 License
+## License
 
-MIT License - Permission granted for academic and research use. See LICENSE file for details.
-
----
-
-## 🎯 Version History
-
-- **v11.1 Definitive** (November 2025): Perfect replication validation complete
-- **v9.0** (October 2025): Comprehensive codebase with extensive testing
-- **Earlier versions**: Progressive development and validation iterations
+MIT License — see the `LICENSE` file.
 
 ---
 
-**Package Status**: ✅ **PRODUCTION READY - PERFECT REPLICATION VALIDATED**
+## Version history
 
-*This definitive package provides conclusive evidence of perfect statistical replication and represents a landmark achievement in computational econometrics and open science research.*
+- **v11.1** (November 2025): validation against the Stata baseline (sample sizes + AUC checks above)
+- **Earlier versions**: progressive development and validation

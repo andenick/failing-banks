@@ -90,8 +90,7 @@ receiverships_all <- read_dta(file.path(sources_dir, "occ-receiverships", "recei
 ## 📦 Files Modified
 
 ### Primary Fix
-- `<local-path>`
-- `<local-path>`
+- `code/06_create-outflows-receivership-data.R`
 
 ### Dependencies (No Changes Needed)
 - `code/00_setup.R` - lubridate already included (line 13)
@@ -132,6 +131,6 @@ For questions about this bug fix:
 
 ---
 
-*Generated following Druck CRITICAL_BUG_FIX standards*
+*Generated following our critical-bug-fix QA standards*
 *Fix Version: v11.1.1*
 *Date: November 19, 2025*

@@ -2,11 +2,11 @@
  Failing Banks R Replication v9.0 - Setup Complete
  R translation of Stata QJE Replication Kit
  =========================================================================== 
- Project Root: <local-path>
- Sources:      <local-path>
- Data Clean:   <local-path>
- Output:       <local-path>
- Temp Files:   <local-path>
+ Project Root: <project_root>
+ Sources:      <project_root>/sources
+ Data Clean:   <project_root>/dataclean
+ Output:       <project_root>/output
+ Temp Files:   <project_root>/tempfiles
  =========================================================================== 
 Setup complete. Ready to execute analysis scripts.
 There were 19 warnings (use warnings() to see them)
@@ -23,11 +23,11 @@ R version: R version 4.4.1 (2024-06-14 ucrt)
  Failing Banks R Replication v9.0 - Setup Complete
  R translation of Stata QJE Replication Kit
  =========================================================================== 
- Project Root: <local-path>
- Sources:      <local-path>
- Data Clean:   <local-path>
- Output:       <local-path>
- Temp Files:   <local-path>
+ Project Root: <project_root>
+ Sources:      <project_root>/sources
+ Data Clean:   <project_root>/dataclean
+ Output:       <project_root>/output
+ Temp Files:   <project_root>/tempfiles
  =========================================================================== 
 Setup complete. Ready to execute analysis scripts.
   Loading required packages...
@@ -41,7 +41,7 @@ PART 1: DATA LOADING
 ===========================================================================
 
 --- Loading Regression Data ---
-  File: <local-path>
+  File: <project_root>/tempfiles/temp_reg_data.dta
   File size: 1123.6 MB
   Reading Stata file...
   ✓ Data loaded in 19.5 seconds
@@ -1514,10 +1514,10 @@ SCRIPT 51 COMPLETED SUCCESSFULLY
   ROC curve plots: 2 (Figure 7A, Figure 7B)
 
 --- Key Files ---
-  <local-path>
-  <local-path>
-  <local-path>
-  <local-path>
+  <project_root>/tempfiles/table1_auc_summary.csv
+  <project_root>/tempfiles/table_auc_all_periods.csv
+  <project_root>/output/figures/figure7a_roc_historical.pdf
+  <project_root>/output/figures/figure7b_roc_modern.pdf
 
 --- Next Steps ---
   → Script 52: AUC with GLM (logistic regression)

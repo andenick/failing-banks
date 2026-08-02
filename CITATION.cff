@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "FailingBanks: R Replication Package for Correia, Luck & Verner (2025), \"Failing Banks\""
+message: "If you use this software, please cite both this replication package and the original Correia, Luck & Verner (2025) article."
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nicholas
+    email: <maintainer>@gmail.com
+    affiliation: "The New School for Social Research"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # Nick to fill
+repository-code: "https://github.com/andenick/failing-banks"
+abstract: >-
+  An R replication of the published Stata analysis in Correia, Luck & Verner
+  (2025), "Failing Banks" (Quarterly Journal of Economics). It reproduces the
+  reported sample sizes exactly (combined panel 2,865,624 observations) and
+  matches the reported AUC values to four decimal places on the validated checks,
+  covering U.S. bank-failure prediction across banking history (1863-2024).
+  Methods include Driscoll-Kraay standard errors, rolling out-of-sample
+  prediction, ROC/AUC analysis, and event studies. Source data must be obtained
+  separately from the original Stata replication kit.
+keywords:
+  - bank-failures
+  - replication
+  - financial-history
+  - econometrics
+  - banking
+version: "11.1"
+date-released: "2025-11-01"  # README states "November 2025"; verify exact day
+license: MIT
+references:
+  - type: article
+    authors:
+      - family-names: Correia
+        given-names: Sergio
+      - family-names: Luck
+        given-names: Stephan
+      - family-names: Verner
+        given-names: Emil
+    title: "Failing Banks"
+    journal: "Quarterly Journal of Economics"
+    volume: 140
+    issue: 4
+    start: 2141
+    end: 2198
+    year: 2025
+    publisher:
+      name: Oxford University Press

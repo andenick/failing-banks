@@ -1,0 +1,39 @@
+# R session and project state
+.Rhistory
+.Rapp.history
+.RData
+.Rdata
+.Ruserdata
+.Rproj.user/
+*.rdb
+*.rdx
+
+# Downloaded / intermediate data (regenerate with the scripts in code/)
+data/raw/
+data/processed/
+*.dta
+*.rds
+
+# LaTeX auxiliary output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*~
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

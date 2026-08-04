@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "FailingBanks: An R Replication of Correia, Luck and Verner (2025)"
+message: "If you use this software, please cite it using the metadata from this file, and cite the original paper it replicates."
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nicholas
+repository-code: "https://github.com/andenick/failing-banks"
+abstract: >-
+  An R replication package for Correia, Luck and Verner (2025), "Failing
+  Banks", Quarterly Journal of Economics. It re-implements the published
+  Stata analysis in R, reproduces the reported sample sizes exactly, and
+  matches the reported AUC values to four decimal places on the documented
+  validation set.
+keywords:
+  - banking
+  - bank-failures
+  - replication
+  - reproducibility
+  - econometrics
+version: "11.1.1"
+license: MIT
+references:
+  - type: article
+    title: "Failing Banks"
+    authors:
+      - family-names: Correia
+        given-names: Sergio
+      - family-names: Luck
+        given-names: Stephan
+      - family-names: Verner
+        given-names: Emil
+    journal: "Quarterly Journal of Economics"
+    year: 2025

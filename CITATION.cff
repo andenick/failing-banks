@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Anderson
     given-names: Nicholas
+    website: "https://www.nickanderson.us/"
 repository-code: "https://github.com/andenick/failing-banks"
 abstract: >-
   An R replication package for Correia, Luck and Verner (2025), "Failing

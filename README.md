@@ -110,6 +110,23 @@ source("code/51_auc.R")         # AUC validation
 
 ---
 
+## Setup
+
+Everything below runs from the folder you cloned.
+
+1. Install the R packages: `Rscript -e "install.packages(c('tidyverse','haven','fixest','lubridate','scales','readxl','here','pROC','sandwich','lmtest'))"`
+2. Copy `.env.example` to `.env` and set each variable. `DATA_ROOT` is the folder that holds the
+   source data obtained from the original replication kit; `OUTPUT_ROOT` is where results are
+   written. Both may be relative to the repository root.
+3. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>`
+   for each item and exits 1 if a required one is missing.
+4. First run: `Rscript code/00_master.R`.
+
+Paths are resolved in one module, `code/paths.R`: command-line value, then environment variable,
+then `.env`, then `portable_paths.toml`, then a default inside the repository.
+
+---
+
 ## Research overview
 
 This package implements the econometric analysis from "Failing Banks," which

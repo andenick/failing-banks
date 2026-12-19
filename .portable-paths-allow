@@ -1,0 +1,9 @@
+# Recorded exemptions (Portable Paths Standard). Keep entries narrow.
+
+[[allow]]
+path = "CITATION.cff"
+pattern = "Anderson|Nicholas|nickanderson\\.us"
+class = "private-name"
+reason = "Author name and personal-site link in citation metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30

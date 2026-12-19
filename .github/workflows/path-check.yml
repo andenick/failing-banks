@@ -1,0 +1,15 @@
+# Portable Paths check. Manual trigger only for now: it is switched to
+# `on: [push, pull_request]` once the shared checker repository is published
+# (a push trigger would fail until then).
+#
+# Caller form (fill in the checker repository and pin the full commit SHA):
+name: path-check
+on: workflow_dispatch
+jobs:
+  path-check:
+    uses: <owner>/<checker-repo>/.github/workflows/path-check.yml@<full-commit-sha>
+    with:
+      visibility: public
+      history: true
+      checker_repository: <owner>/<checker-repo>
+      checker_ref: <full-commit-sha>

@@ -365,7 +365,15 @@ RunModelLPM <- function(data, model_id, lhs, rhs, start_year, max_end_year,
 # HELPER FUNCTION: RunModelGD (for Great Depression - special training logic)
 # ===========================================================================
 
-RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3) {
+# "fixed" follows the documented 1880-1928 training-row split.
+# gap_years excludes additional calendar years for label-maturity sensitivity.
+RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3,
+                       training_mode = c("fixed", "expanding"), gap_years = 0L) {
+  training_mode <- match.arg(training_mode)
+  if (!is.numeric(gap_years) || length(gap_years) != 1L || !is.finite(gap_years) ||
+      gap_years < 0 || gap_years != floor(gap_years) || gap_years > 48) {
+    stop("gap_years must be an integer between 0 and 48")
+  }
 
   cat(sprintf("\n=== GD Model %d: %s ~ %s ===\n", model_id, lhs, rhs))
 
@@ -376,7 +384,8 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3) {
   test_start <- 1929  # Test 1929-1934
   test_end <- 1934
 
-  cat(sprintf("  Training period: %d-%d\n", start_year, train_end))
+  cat(sprintf("  Initial training rows: %d-%d (%s, %d gap years)\n",
+              start_year, train_end - gap_years, training_mode, gap_years))
   cat(sprintf("  Testing period: %d-%d\n", test_start, test_end))
 
   # --- In-sample regression (full test period 1929-1934) ---
@@ -453,47 +462,61 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3) {
 
   # --- Out-of-sample predictions ---
   cat("\n  [Step 2/4] Running out-of-sample predictions...\n")
-  cat("    Training on 1880-1928, predicting 1929-1934\n")
-
+  # Each target year has its own row in the coverage table.
   data$pred_oos <- NA_real_
-
-  # Specific years: 1904 (24 years after 1880), then 1929-1934
-  train_years <- c(1904, 1929:1934)
-  cat(sprintf("    Training cycles: %d\n", length(train_years)))
-
-  n_oos_preds <- 0
-  for (end_year in train_years) {
-    train_data <- data %>% filter(year >= start_year & year <= end_year)
-    test_data <- data %>% filter(year == end_year + 1)
-
-    if (nrow(train_data) == 0 || nrow(test_data) == 0) next
-
-    # Fit model - let lm() handle missing values (matches Stata)
-    model_oos <- tryCatch({
-      lm(as.formula(formula_str), data = train_data, na.action = na.omit)
-    }, error = function(e) NULL)
-
-    if (is.null(model_oos)) next
-
-    pred_oos <- tryCatch({
-      predict(model_oos, newdata = test_data)
-    }, error = function(e) {
-      if (grepl("new levels|factor.*has new", e$message)) {
-        cat(sprintf("      [WARN] Prediction failed for year %d: Factor level mismatch\n", end_year + 1))
-        return(NULL)
-      }
-      cat(sprintf("      [WARN] Prediction failed for year %d: %s\n", end_year + 1, substr(e$message, 1, 60)))
-      return(NULL)
-    })
-
-    if (!is.null(pred_oos)) {
-      data$pred_oos[data$year == end_year + 1] <- pred_oos
-      n_oos_preds <- n_oos_preds + length(pred_oos)
-      cat(sprintf("      Year %d: %d predictions\n", end_year + 1, length(pred_oos)))
+  coverage <- data.frame(
+    year = seq.int(test_start, test_end),
+    train_through = NA_integer_, train_used = 0L, rows = 0L, predicted = 0L, eligible = 0L
+  )
+  model_oos <- NULL
+  attempted_fixed <- FALSE
+  for (i in seq_len(nrow(coverage))) {
+    target <- coverage$year[i]
+    cutoff <- if (training_mode == "fixed") train_end else target - 1L
+    cutoff <- cutoff - gap_years
+    coverage$train_through[i] <- cutoff
+    ix <- which(data$year == target)
+    coverage$rows[i] <- length(ix)
+    if (!length(ix)) next
+    if (!attempted_fixed) {
+      attempted_fixed <- training_mode == "fixed"
+      train_ix <- which(data$year >= start_year & data$year <= cutoff)
+      model_oos <- tryCatch(
+        lm(as.formula(formula_str), data = data[train_ix, , drop = FALSE], na.action = na.omit),
+        error = function(e) {
+          warning("Training failed through ", cutoff, ": ", conditionMessage(e))
+          NULL
+        }
+      )
     }
+    if (is.null(model_oos)) next
+    coverage$train_used[i] <- nobs(model_oos)
+    pred <- tryCatch(
+      predict(model_oos, newdata = data[ix, , drop = FALSE], na.action = na.pass),
+      error = function(e) {
+        warning("Prediction failed for ", target, ": ", conditionMessage(e))
+        rep(NA_real_, length(ix))
+      }
+    )
+    if (length(pred) != length(ix)) stop("Prediction row mismatch for ", target)
+    pred[!is.finite(pred)] <- NA_real_
+    data$pred_oos[ix] <- pred
+    coverage$predicted[i] <- sum(!is.na(pred))
+    coverage$eligible[i] <- sum(!is.na(pred) & !is.na(data[[lhs]][ix]))
+    cat(sprintf("      Year %d: %d predictions (%d eligible, training through %d)\n",
+                target, coverage$predicted[i], coverage$eligible[i], cutoff))
   }
 
-  cat(sprintf("    Total OOS predictions: %d\n", n_oos_preds))
+  cat(sprintf("    Total OOS predictions: %d\n", sum(coverage$predicted)))
+  coverage$training_mode <- training_mode
+  coverage$gap_years <- gap_years
+  write.csv(coverage, file.path(tables_dir, sprintf("oos_coverage_gd_model_%d.csv", model_id)),
+            row.names = FALSE)
+  complete_oos <- all(coverage$eligible > 0L)
+  if (!complete_oos) {
+    warning("OOS AUC withheld. No eligible predictions for ",
+            paste(coverage$year[coverage$eligible == 0L], collapse = ", "))
+  }
 
   # Calculate AUC
   cat("\n  [Step 3/4] Calculating AUC metrics...\n")
@@ -537,7 +560,7 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3) {
   }
 
   oos_valid <- !is.na(data$pred_oos) & !is.na(data[[lhs]]) & test_mask
-  if (sum(oos_valid) > 10) {
+  if (complete_oos && sum(oos_valid) > 10 && length(unique(data[[lhs]][oos_valid])) == 2L) {
     # Wrap in tryCatch to handle edge cases
     roc_oos <- tryCatch({
       roc(data[[lhs]][oos_valid], data$pred_oos[oos_valid],
@@ -631,6 +654,9 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3) {
       auc_insample = auc_insample,
       auc_oos = auc_oos
     ),
+    training_mode = training_mode,
+    gap_years = gap_years,
+    oos_coverage = coverage,
     roc_insample = roc_insample,
     roc_oos = roc_oos,
     pred_data = pred_data

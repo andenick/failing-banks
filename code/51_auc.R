@@ -367,8 +367,12 @@ RunModelLPM <- function(data, model_id, lhs, rhs, start_year, max_end_year,
 
 # "fixed" follows the documented 1880-1928 training-row split.
 # gap_years excludes additional calendar years for label-maturity sensitivity.
+# Optional holdout_bank_ids applies only to OOS fits and scores. The descriptive
+# in-sample fit still uses all test-period rows. Callers should select the IDs
+# without consulting labels. Neither split guarantees mature forward outcomes.
 RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3,
-                       training_mode = c("fixed", "expanding"), gap_years = 0L) {
+                       training_mode = c("fixed", "expanding"), gap_years = 0L,
+                       holdout_bank_ids = NULL) {
   training_mode <- match.arg(training_mode)
   if (!is.numeric(gap_years) || length(gap_years) != 1L || !is.finite(gap_years) ||
       gap_years < 0 || gap_years != floor(gap_years) || gap_years > 48) {
@@ -387,6 +391,23 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3,
   cat(sprintf("  Initial training rows: %d-%d (%s, %d gap years)\n",
               start_year, train_end - gap_years, training_mode, gap_years))
   cat(sprintf("  Testing period: %d-%d\n", test_start, test_end))
+
+  grouped <- !is.null(holdout_bank_ids)
+  in_holdout <- rep(FALSE, nrow(data))
+  if (grouped) {
+    test_ids <- data$bank_id[data$year %in% seq.int(test_start, test_end)]
+    if (!length(holdout_bank_ids) || !is.atomic(holdout_bank_ids) ||
+        anyNA(holdout_bank_ids) || anyNA(data$bank_id) ||
+        any(!nzchar(trimws(as.character(data$bank_id)))) ||
+        !all(holdout_bank_ids %in% test_ids)) {
+      stop("holdout_bank_ids must identify known test-period banks with no missing IDs")
+    }
+    in_holdout <- data$bank_id %in% holdout_bank_ids
+    if (!any(!in_holdout & data$year >= start_year & data$year <= train_end - gap_years,
+             na.rm = TRUE)) {
+      stop("holdout_bank_ids leaves no initial training rows")
+    }
+  }
 
   # --- In-sample regression (full test period 1929-1934) ---
   cat("\n  [Step 1/4] Running in-sample regression (test period only)...\n")
@@ -475,12 +496,12 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3,
     cutoff <- if (training_mode == "fixed") train_end else target - 1L
     cutoff <- cutoff - gap_years
     coverage$train_through[i] <- cutoff
-    ix <- which(data$year == target)
+    ix <- which(data$year == target & (!grouped | in_holdout))
     coverage$rows[i] <- length(ix)
     if (!length(ix)) next
     if (!attempted_fixed) {
       attempted_fixed <- training_mode == "fixed"
-      train_ix <- which(data$year >= start_year & data$year <= cutoff)
+      train_ix <- which(!in_holdout & data$year >= start_year & data$year <= cutoff)
       model_oos <- tryCatch(
         lm(as.formula(formula_str), data = data[train_ix, , drop = FALSE], na.action = na.omit),
         error = function(e) {
@@ -510,7 +531,8 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3,
   cat(sprintf("    Total OOS predictions: %d\n", sum(coverage$predicted)))
   coverage$training_mode <- training_mode
   coverage$gap_years <- gap_years
-  write.csv(coverage, file.path(tables_dir, sprintf("oos_coverage_gd_model_%d.csv", model_id)),
+  suffix <- if (grouped) "_holdout" else ""
+  write.csv(coverage, file.path(tables_dir, sprintf("oos_coverage_gd_model_%d%s.csv", model_id, suffix)),
             row.names = FALSE)
   complete_oos <- all(coverage$eligible > 0L)
   if (!complete_oos) {
@@ -620,7 +642,7 @@ RunModelGD <- function(data, model_id, lhs, rhs, DK_lag = 3,
   )
   
   # Export regression table as CSV
-  reg_csv_file <- file.path(tables_dir, sprintf("regression_gd_model_%d.csv", model_id))
+  reg_csv_file <- file.path(tables_dir, sprintf("regression_gd_model_%d%s.csv", model_id, suffix))
   write.csv(coef_table, reg_csv_file, row.names = FALSE)
   cat(sprintf("    ✓ Regression table exported: %s\n", basename(reg_csv_file)))
 
